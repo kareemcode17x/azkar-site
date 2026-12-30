@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>القرآن الكريم | الأذكار</title>
+<meta name="description" content="القرآن الكريم كامل: فهرس السور، قراءة بخط كبير، وتلاوة بصوت مشاري العفاسي ومحمود خليل الحصري ومحمد اللحيدان مع مشغل مصغر وتظليل الآية الحالية.">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light')})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="quran">
+<header class="bar"><div class="bar-in">
+  <a class="back" id="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><span id="back-label">الرئيسية</span></a>
+  <h1 id="title">القرآن الكريم</h1>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="تبديل الوضع الليلي"></button>
+</div></header>
+
+<main class="wrap">
+  <section id="view-list" hidden>
+    <a class="resume" id="resume" href="quran.html" hidden></a>
+    <a class="surah pinned" id="pinned" href="quran.html?s=18" hidden><span class="num">١٨</span><span class="s-name">سورة الكهف</span><span class="s-meta">اليوم الجمعة</span></a>
+    <label class="visually-hidden" for="search">ابحث عن سورة</label>
+    <input class="search" id="search" type="search" placeholder="ابحث باسم السورة أو رقمها" autocomplete="off">
+    <div class="reciter-pick" role="group" aria-label="اختيار القارئ">
+      <span class="reciter-label">القارئ</span>
+      <div class="seg" id="reciter-seg"></div>
+    </div>
+    <ul class="surah-list" id="surah-list"></ul>
+    <p class="empty" id="empty" hidden>لا توجد سورة بهذا الاسم</p>
+  </section>
+
+  <section id="view-reader" hidden>
+    <section class="hadith" id="hadith" aria-label="فضل قراءة سورة الكهف" hidden>
+      <p class="hadith-explain">عن أبي سعيد الخدري رضي الله عنه، قال رسول الله ﷺ:</p>
+      <p class="hadith-text">«مَنْ قَرَأَ سُورَةَ الْكَهْفِ فِي يَوْمِ الْجُمُعَةِ، أَضَاءَ لَهُ مِنَ النُّورِ مَا بَيْنَ الْجُمُعَتَيْنِ»</p>
+      <span class="hadith-source">رواه الحاكم والبيهقي وصححه الألباني</span>
+    </section>
+    <div class="tools">
+      <label class="visually-hidden" for="reciter-select">القارئ</label>
+      <select class="reciter-select" id="reciter-select"></select>
+      <button class="icon-btn" id="fs-minus" type="button" aria-label="تصغير الخط">أ−</button>
+      <button class="icon-btn" id="fs-plus" type="button" aria-label="تكبير الخط">أ+</button>
+    </div>
+    <div class="mushaf">
+      <div class="loader" id="loader" role="status" aria-label="جاري التحميل"></div>
+      <div class="quran" id="quran-container"><span class="basmala" id="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span></div>
+    </div>
+    <nav class="pager" aria-label="السورة السابقة والتالية">
+      <a id="prev" href="quran.html"></a>
+      <a id="next" href="quran.html"></a>
+    </nav>
+  </section>
+</main>
+<footer class="footer"><span>النص: الرسم العثماني، برواية حفص عن عاصم، عبر alquran.cloud. التلاوة: مشاري العفاسي، محمود خليل الحصري، محمد اللحيدان، عبر mp3quran.net.</span><a href="https://t.me/touba_w_azkar" target="_blank" rel="noopener noreferrer">لو لقيت خطأ بلّغنا على التليجرام</a></footer>
+
+<!-- المشغل المصغر الثابت أسفل الشاشة -->
+<div class="qp" id="qp" role="region" aria-label="مشغل التلاوة">
+  <div class="qp-in">
+    <div class="qp-prog">
+      <span class="qp-time" id="qp-cur">٠:٠٠</span>
+      <input class="qp-seek" id="qp-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="موضع التلاوة" disabled>
+      <span class="qp-time" id="qp-dur">٠:٠٠</span>
+    </div>
+    <div class="qp-main">
+      <div class="qp-info">
+        <span class="qp-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v16h5.5A2.5 2.5 0 0 1 20 21.5z"/></svg></span>
+        <span class="qp-text">
+          <span class="qp-surah" id="qp-surah">سورة الفاتحة</span>
+          <span class="qp-sub" id="qp-sub"><span id="qp-reciter">مشاري العفاسي</span><span class="qp-dot" id="qp-dot" aria-hidden="true">•</span><span id="qp-ayah" hidden></span></span>
+        </span>
+      </div>
+      <div class="qp-controls">
+        <button class="qp-btn" id="qp-prev" type="button" aria-label="السورة السابقة"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 6h2v12H7zM19 6v12l-9-6z"/></svg></button>
+        <button class="qp-btn qp-play" id="qp-play" type="button" aria-label="تشغيل" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span class="qp-spin" aria-hidden="true"></span></button>
+        <button class="qp-btn" id="qp-next" type="button" aria-label="السورة التالية"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 6h-2v12h2zM5 6v12l9-6z"/></svg></button>
+      </div>
+      <div class="qp-vol" id="qp-vol-wrap">
+        <button class="qp-btn qp-vol-btn" id="qp-mute" type="button" aria-label="كتم الصوت" aria-pressed="false">
+          <svg class="i-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 8.5a5 5 0 0 1 0 7"/></svg>
+          <svg class="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>
+        </button>
+        <input class="qp-volume" id="qp-volume" type="range" min="0" max="100" step="1" value="100" aria-label="مستوى الصوت">
+      </div>
+    </div>
+    <p class="qp-error" id="qp-error" hidden>تعذّر تحميل التلاوة لهذه السورة الآن. جرّب سورة تانية أو حاول لاحقًا.</p>
+  </div>
+</div>
+<audio id="quran-audio" preload="metadata"></audio>
+<script src="app.js"></script>
+<script src="quran.js"></script>
+</body>
+</html>
